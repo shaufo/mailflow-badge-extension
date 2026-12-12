@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MailFlow 未读提醒 · 设置</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="options">
+    <h1>MailFlow 未读提醒</h1>
+    <p class="lead">连接你自建的 MailFlow，把未读数显示在网页右下角和工具栏图标上。</p>
+
+    <section class="card">
+      <h2>服务器与凭据</h2>
+
+      <div class="field">
+        <label for="serverUrl">MailFlow 地址</label>
+        <input id="serverUrl" type="text" spellcheck="false" placeholder="http://192.168.1.4:88">
+        <div class="desc">不要带结尾斜杠和 <code>/api</code>，例如 <code>http://192.168.1.4:88</code>。</div>
+      </div>
+
+      <div class="field">
+        <label for="token">API Token</label>
+        <input id="token" type="password" spellcheck="false" autocomplete="off" placeholder="mfat_…">
+        <div class="desc">在 MailFlow 里点右上角头像 → 设置 → 安全 → API Token，新建一个勾选 <b>read</b> 权限的令牌。令牌只显示一次，请立刻复制。</div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn" id="test">测试连接</button>
+        <button class="btn primary" id="save">保存设置</button>
+        <span class="result" id="result"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>显示方式</h2>
+
+      <div class="field">
+        <label for="pollMinutes">检查新邮件的间隔（分钟）</label>
+        <input id="pollMinutes" type="number" min="1" max="60" step="1" value="1">
+        <div class="desc">Chrome 后台定时器最小 1 分钟；停留在页面上时，滚动或切回标签页会额外触发一次检查。</div>
+      </div>
+
+      <label class="check">
+        <input id="showOverlay" type="checkbox" checked>
+        <span class="text">在网页右下角显示气泡<span>有未读邮件时浮现邮件图标 + 红色数字，点击打开 MailFlow。</span></span>
+      </label>
+
+      <label class="check">
+        <input id="alwaysShow" type="checkbox">
+        <span class="text">没有未读时也显示气泡<span>数字为 0 时隐藏红色角标，只留图标。</span></span>
+      </label>
+
+      <label class="check">
+        <input id="notifyNewMail" type="checkbox" checked>
+        <span class="text">新邮件桌面通知<span>未读数增加时弹一条 Chrome 通知，点击直达 MailFlow。</span></span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>在 MailFlow 里开启 API Token</h2>
+      <ol class="steps">
+        <li>用管理员账号登录 MailFlow，进入「设置 → 安全」，打开 API Token 开关（服务端默认是关闭的）。</li>
+        <li>新建令牌，名称随意（例如 <code>Chrome Extension</code>），权限至少勾选 <code>read</code>。</li>
+        <li>选择有效期后创建，把以 <code>mfat_</code> 开头的完整字符串粘贴到上面的输入框。</li>
+        <li>点「测试连接」，看到「已连接」再保存即可。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>权限说明</h2>
+      <p class="desc" style="margin:0 0 10px">
+        插件需要 <code>http(s)://*/*</code> 主机权限才能：<b>①</b> 请求你服务器上的未读数接口；<b>②</b> 在任意网站注入右下角气泡。
+        它只发送一个只读请求 <code>GET /api/mail/unread-counts</code>，不会读写邮件内容，也不上传任何数据。
+      </p>
+      <div class="toolbar">
+        <a class="btn" id="openMailflow" target="_blank" rel="noopener noreferrer">打开 MailFlow</a>
+      </div>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

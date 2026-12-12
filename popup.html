@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MailFlow 未读</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <div class="row">
+    <div class="brand"><img class="logo" src="icons/icon32.png" alt="">MailFlow</div>
+    <div class="right"><span class="dot" id="dot"></span><button class="icon-btn" id="openSettings" title="设置">⚙</button></div>
+  </div>
+
+  <div class="count"><b id="total">–</b><small>封未读</small></div>
+  <p class="status" id="status"></p>
+
+  <ul class="accounts" id="accounts"></ul>
+
+  <div class="actions">
+    <button class="btn" id="refresh">立即刷新</button>
+    <a class="btn primary" id="open" target="_blank" rel="noopener noreferrer">打开 MailFlow</a>
+  </div>
+
+  <p class="hint" id="updated"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
