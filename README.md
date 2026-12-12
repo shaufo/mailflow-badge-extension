@@ -31,6 +31,8 @@ mailflow-badge-extension/
 
 ## 安装
 
+> 也可以直接在 [Releases](https://github.com/shaufo/mailflow-badge-extension/releases) 下载打包好的 `mailflow-badge-extension.zip`，解压后按下面的步骤加载。
+
 1. 打开 Chrome，地址栏输入 `chrome://extensions`，右上角打开「开发者模式」。
 2. 点「加载已解压的扩展程序」，选择本文件夹 `mailflow-badge-extension`。
 3. 点工具栏上的 MailFlow 图标 → ⚙（或「扩展程序 → MailFlow 未读提醒 → 扩展程序选项」）打开设置页。
